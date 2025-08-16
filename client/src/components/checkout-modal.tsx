@@ -33,6 +33,7 @@ const qrCodes: Record<number, string> = {
   499: "/api/qr/499.png",
   699: "/api/qr/699.png",
   799: "/api/qr/799.png",
+  999: "/api/qr/999.png",
   1299: "/api/qr/1299.png",
   1499: "/api/qr/1499.png",
   1999: "/api/qr/1999.png",
@@ -181,10 +182,14 @@ export function CheckoutModal({ product, isOpen, onClose }: CheckoutModalProps) 
             <div className="mb-8 text-center">
               <div className="bg-white p-4 rounded-xl inline-block">
                 <img 
-                  src={qrCodes[selectedSubscription.price] || "/api/qr/default.png"}
+                  src={qrCodes[selectedSubscription.price]}
                   alt="Payment QR Code" 
                   className="w-48 h-48 mx-auto"
                   data-testid="img-qr-code"
+                  onError={(e) => {
+                    console.error(`QR code not found for price: ${selectedSubscription.price}`);
+                    e.currentTarget.src = "/api/qr/299.png"; // fallback to lowest price QR
+                  }}
                 />
               </div>
               <p className="text-electric-blue font-semibold mt-4" data-testid="text-payment-amount">
