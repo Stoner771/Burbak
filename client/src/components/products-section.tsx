@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CheckoutModal } from "./checkout-modal";
+import { Target, Zap, Shield, Gamepad2, Bolt, Smartphone, Monitor } from "lucide-react";
 import type { Product, ProductSubscription } from "@shared/schema";
 
 const mobileProducts: Product[] = [
@@ -8,12 +9,12 @@ const mobileProducts: Product[] = [
     id: "aimbot-location-lock",
     name: "Aimbot & Location Lock",
     category: "mobile",
-    icon: "🎯",
+    icon: "Target",
     features: [
-      "📍 Works in selected location",
-      "✅ Stable & Safe", 
-      "🛡 Main ID Safe",
-      "📱 No-Root Needed"
+      "Works in selected location",
+      "Stable & Safe", 
+      "Main ID Safe",
+      "No-Root Needed"
     ],
     subscriptions: [
       { duration: "2 Months", price: 499 }
@@ -23,12 +24,12 @@ const mobileProducts: Product[] = [
     id: "aimbot-pack-main-id",
     name: "Aimbot Pack Main ID Safe",
     category: "mobile", 
-    icon: "🎯",
+    icon: "Target",
     features: [
-      "🎯 Aimbot + Adjustable FOV",
-      "👁 ESP (Enemies)",
-      "🛡 Anti-Ban Protection",
-      "📱 No-Root Needed"
+      "Aimbot + Adjustable FOV",
+      "ESP (Enemies)",
+      "Anti-Ban Protection",
+      "No-Root Needed"
     ],
     subscriptions: [
       { duration: "7 Days", price: 399 },
@@ -40,12 +41,12 @@ const mobileProducts: Product[] = [
     id: "aimkill-pack",
     name: "AimKill Pack",
     category: "mobile",
-    icon: "💀", 
+    icon: "Zap", 
     features: [
-      "💀 Aimbot + FOV + AimKill + Fast Gun Switch",
-      "⚡ Speed Hack",
-      "👁 ESP (Full Visibility)",
-      "🛡 Anti-Ban Protection"
+      "Aimbot + FOV + AimKill + Fast Gun Switch",
+      "Speed Hack",
+      "ESP (Full Visibility)",
+      "Anti-Ban Protection"
     ],
     subscriptions: [
       { duration: "7 Days", price: 699 },
@@ -60,13 +61,13 @@ const pcProducts: Product[] = [
     id: "azron-emulator-bypass",
     name: "AZRON Emulator Bypass",
     category: "pc",
-    icon: "🛡",
+    icon: "Shield",
     features: [
-      "✅ Anti-Ban Protection",
-      "🔧 ADB Bypass", 
-      "🚪 Lobby Bypass",
-      "📺 Streamer Mode",
-      "🌐 Internet Block/Unblock"
+      "Anti-Ban Protection",
+      "ADB Bypass", 
+      "Lobby Bypass",
+      "Streamer Mode",
+      "Internet Block/Unblock"
     ],
     subscriptions: [
       { duration: "7 Days", price: 699 },
@@ -79,13 +80,13 @@ const pcProducts: Product[] = [
     id: "azron-external-panel",
     name: "AZRON External Panel", 
     category: "pc",
-    icon: "🎮",
+    icon: "Gamepad2",
     features: [
-      "🎯 Aimbot Types",
-      "🔭 Sniper Settings",
-      "🎨 Chams Menu",
-      "🌈 RGB ESP",
-      "⌨️ Keybinds"
+      "Aimbot Types",
+      "Sniper Settings",
+      "Chams Menu",
+      "RGB ESP",
+      "Keybinds"
     ],
     subscriptions: [
       { duration: "7 Days", price: 299 },
@@ -98,13 +99,13 @@ const pcProducts: Product[] = [
     id: "azron-combo-panel",
     name: "AZRON Combo Panel",
     category: "pc", 
-    icon: "⚡",
+    icon: "Bolt",
     features: [
-      "🎯 Aimbot",
-      "👁 ESP",
-      "⚡ Speed Hack", 
-      "💀 Telekill",
-      "👻 Ghost Hack & Streamer Mode"
+      "Aimbot",
+      "ESP",
+      "Speed Hack", 
+      "Telekill",
+      "Ghost Hack & Streamer Mode"
     ],
     subscriptions: [
       { duration: "7 Days", price: 299 },
@@ -115,12 +116,31 @@ const pcProducts: Product[] = [
   }
 ];
 
+function getProductIcon(iconName: string) {
+  const iconProps = { className: "w-8 h-8 text-white" };
+  
+  switch (iconName) {
+    case "Target":
+      return <Target {...iconProps} />;
+    case "Zap":
+      return <Zap {...iconProps} />;
+    case "Shield":
+      return <Shield {...iconProps} />;
+    case "Gamepad2":
+      return <Gamepad2 {...iconProps} />;
+    case "Bolt":
+      return <Bolt {...iconProps} />;
+    default:
+      return <Target {...iconProps} />;
+  }
+}
+
 function ProductCard({ product, onBuyNow }: { product: Product; onBuyNow: () => void }) {
   return (
     <div className="group bg-card-bg hover:bg-card-hover rounded-2xl p-6 border border-electric-blue/30 hover:border-electric-blue transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-electric-blue/20">
       <div className="text-center mb-6">
         <div className="w-16 h-16 bg-gradient-to-br from-electric-blue to-cyan-bright rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse">
-          <span className="text-2xl">{product.icon}</span>
+          {getProductIcon(product.icon)}
         </div>
         <h5 className="text-2xl font-orbitron font-bold mb-2">{product.name}</h5>
         {product.subscriptions.length === 1 ? (
@@ -180,8 +200,9 @@ export function ProductsSection() {
 
         {/* Mobile Packs Section */}
         <div className="mb-16">
-          <h4 className="text-3xl font-orbitron font-bold text-center mb-8 text-electric-blue">
-            📱 Mobile Packs
+          <h4 className="text-3xl font-orbitron font-bold text-center mb-8 text-electric-blue flex items-center justify-center gap-3">
+            <Smartphone className="w-8 h-8" />
+            Mobile Packs
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {mobileProducts.map((product) => (
@@ -196,8 +217,9 @@ export function ProductsSection() {
 
         {/* PC Packs Section */}
         <div>
-          <h4 className="text-3xl font-orbitron font-bold text-center mb-8 text-electric-blue">
-            💻 PC Packs
+          <h4 className="text-3xl font-orbitron font-bold text-center mb-8 text-electric-blue flex items-center justify-center gap-3">
+            <Monitor className="w-8 h-8" />
+            PC Packs
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {pcProducts.map((product) => (

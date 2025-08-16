@@ -31,13 +31,16 @@ const qrCodes: Record<number, string> = {
   299: "/api/qr/299.png",
   399: "/api/qr/399.png", 
   499: "/api/qr/499.png",
+  699: "/api/qr/699.png",
   799: "/api/qr/799.png",
+  1299: "/api/qr/1299.png",
   1499: "/api/qr/1499.png",
   1999: "/api/qr/1999.png",
   2499: "/api/qr/2499.png",
   2999: "/api/qr/2999.png",
   3999: "/api/qr/3999.png",
-  4999: "/api/qr/4999.png"
+  4999: "/api/qr/4999.png",
+  5999: "/api/qr/5999.png"
 };
 
 export function CheckoutModal({ product, isOpen, onClose }: CheckoutModalProps) {
