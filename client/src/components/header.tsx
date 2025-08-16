@@ -18,9 +18,9 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-dark-bg/95 backdrop-blur-md border-b border-electric-blue/30">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <AzronLogo size="md" />
+          <AzronLogo />
           <h1 className="text-xl font-orbitron font-bold animate-glow-pulse text-glow-soft">
-            AZRON Cheats 🐲
+            AZRON Cheats
           </h1>
         </div>
         

@@ -31,13 +31,13 @@ const qrCodes: Record<number, string> = {
   299: "/api/qr/299.png",
   399: "/api/qr/399.png", 
   499: "/api/qr/499.png",
-  699: "/api/qr/699.png",
   799: "/api/qr/799.png",
-  999: "/api/qr/999.png",
-  1299: "/api/qr/1299.png",
   1499: "/api/qr/1499.png",
   1999: "/api/qr/1999.png",
-  5999: "/api/qr/5999.png"
+  2499: "/api/qr/2499.png",
+  2999: "/api/qr/2999.png",
+  3999: "/api/qr/3999.png",
+  4999: "/api/qr/4999.png"
 };
 
 export function CheckoutModal({ product, isOpen, onClose }: CheckoutModalProps) {
@@ -64,8 +64,8 @@ export function CheckoutModal({ product, isOpen, onClose }: CheckoutModalProps) 
     },
     onSuccess: () => {
       toast({
-        title: "Order submitted successfully! ✅",
-        description: "We will verify your payment and send you the download links within 24 hours. Thank you for choosing AZRON Cheats! 🐲"
+        title: "Order submitted successfully",
+        description: "We will verify your payment and send you the download links within 24 hours. Thank you for choosing AZRON Cheats!"
       });
       onClose();
       form.reset();
@@ -267,7 +267,11 @@ export function CheckoutModal({ product, isOpen, onClose }: CheckoutModalProps) 
                 )}
               </div>
               {form.formState.errors.paymentScreenshot && (
-                <p className="text-red-400 text-sm mt-1">{form.formState.errors.paymentScreenshot.message}</p>
+                <p className="text-red-400 text-sm mt-1">
+                  {typeof form.formState.errors.paymentScreenshot.message === 'string' 
+                    ? form.formState.errors.paymentScreenshot.message 
+                    : 'Payment screenshot is required'}
+                </p>
               )}
             </div>
             

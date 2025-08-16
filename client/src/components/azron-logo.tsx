@@ -1,23 +1,21 @@
-export function AzronLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  const sizeClasses = {
-    sm: "w-8 h-8",
-    md: "w-12 h-12", 
-    lg: "w-16 h-16"
-  };
-  
-  const textSizeClasses = {
-    sm: "text-lg",
-    md: "text-2xl",
-    lg: "text-3xl"
-  };
+import azronLogoImg from "@assets/SAVE_20250808_212417_1755334769803.jpg";
 
+interface AzronLogoProps {
+  className?: string;
+}
+
+export function AzronLogo({ className = "" }: AzronLogoProps) {
   return (
-    <div className="relative">
-      <div className={`${sizeClasses[size]} bg-gradient-to-br from-electric-blue to-cyan-bright rounded-lg flex items-center justify-center animate-electric-pulse`}>
-        <span className={`${textSizeClasses[size]} font-orbitron font-black text-white`}>
-          A
-        </span>
-      </div>
+    <div className={`flex items-center space-x-3 ${className}`}>
+      <img 
+        src={azronLogoImg} 
+        alt="AZRON Logo" 
+        className="w-10 h-10 rounded-lg object-cover"
+        data-testid="img-azron-logo"
+      />
+      <span className="text-2xl font-orbitron font-bold text-electric-blue">
+        AZRON
+      </span>
     </div>
   );
 }
